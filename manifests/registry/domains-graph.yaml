@@ -7,8 +7,8 @@
 # Генераторы (Issue Forms, RSS, sitemap) берут категории ТОЛЬКО отсюда (016.4)
 # =============================================================
 
-version: 2
-updated: "2026-11-08" # Обновлено при добавлении домена science.obrazslov.ru
+version: 3
+updated: "2026-12-01" # MEDIA-001 active-domain remediation
 source: "САМ.md п.1.2, п.1.3 (Протокол 016), Приложение X; МИГРАЦИЯ.md разд. 5.1; ВАКУУМНЫЙ_КОНДЕНСАТ.md"
 
 contours:
@@ -18,10 +18,8 @@ contours:
   B:
     github_org: can-secure-dev
     note: изолированный контур ПДн (152-ФЗ)
-  V:
-    note: сайт-витрина НКО
 
-# --- 15 доменов экосистемы (САМ п.1.2 + Новый научный портал) ---
+# --- 14 доменов экосистемы (САМ п.1.2 + Новый научный портал) ---
 domains:
   # A. Core Network: 11 тематических RSS-сайтов (Hugo + GitHub Pages, ветка main, Actions)
   - fqdn: blagorussia.ru
@@ -110,13 +108,6 @@ domains:
     engine: Next.js
     hosting: Vercel
     isolated: true           # Progressive Contour Separation (B.1): связей с контуром A нет
-
-  # d. Сайт-витрина НКО
-  - fqdn: gallery.obrazslov.ru
-    role: nko-vitrina
-    contour: V
-    engine: Blogger
-    hosting: Blogger
 
 # --- Технические поддомены (вне основных доменов) ---
 infra:
