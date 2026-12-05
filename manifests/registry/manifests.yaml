@@ -3,81 +3,81 @@ manifests:
   file: manifests/САМ.md
   short_title: САМ
   title: Системный Архитектурный Манифест
-  description: Системный Архитектурный Манифест (78 принципов, 15 доменов)
-  version: 2.15-н
+  description: Системный Архитектурный Манифест (78 принципов, 14 доменов)
+  version: 2.16-н
   status: active
   approved_date: '2026-07-26'
-  last_revision: '2026-11-09'
+  last_revision: '2026-12-02'
   protocols: 3
-  content_hash: 999c8f0aa1015a11e53a6cb36aa1f64765468c2a900c0608625c86ae4effea49
+  content_hash: 2fcbe507548bfa1a83a6eeb7a33157c8c7d0594b615032b2fb5883f7a09dbb94
 - id: sumka
   file: manifests/СУМКа.md
   short_title: СУМКа
   title: Система Управления Медийным Контентом
   description: дистрибуция, соцсети, фиды
-  version: 1.11-н
+  version: 1.12-н
   status: active
   approved_date: '2026-07-26'
-  last_revision: '2026-09-24'
+  last_revision: '2026-12-01'
   protocols: 1
-  content_hash: 2f664d0523b167b6c853cd6fe08c8d11b079e4babe139f88c0d91d940017c7c3
+  content_hash: 0f76276041546333afb6000bf2b73afd5590fb61311bad31358f54235298adf9
 - id: san
   file: manifests/САН.md
   short_title: САН
   title: Сообщество Агентов Недвижимости
   description: Платформа САН (Сообщество Агентов Недвижимости, Next.js, RESO)
-  version: 1.6-н
+  version: 1.7-н
   status: active
   approved_date: '2026-07-26'
-  last_revision: '2026-09-24'
+  last_revision: '2026-12-01'
   protocols: 1
-  content_hash: be8aaeea1e6e4270d780ff7b943f6287a34444cd3f0bef308035775ffa983046
+  content_hash: 9981f9c27c215764ee9bb091f5f9d95b37d30a52fe11036b5a20e9d27f72f4aa
 - id: grek-panteon
   file: manifests/ГРЕК-ПАНТЕОН.md
   short_title: ГРЕК-ПАНТЕОН
   title: База знаний по античной мифологии
   description: База знаний по античной мифологии (~350 страниц сейчас; цель 16 505+, Hugo→Astro)
-  version: 1.10-н
+  version: 1.11-н
   status: active
   approved_date: '2026-07-26'
-  last_revision: '2026-09-16'
+  last_revision: '2026-11-30'
   protocols: 1
-  content_hash: 80785c0354a33854887186ef879d26cc40ea39db8940454b21785f5dbc3599d1
+  content_hash: c10b43ecac452ee75b6e3832ba9ea28845b01f4673e129dcbe68741daf64337e
 - id: migraciya
   file: manifests/МИГРАЦИЯ.md
   short_title: МИГРАЦИЯ
   title: План миграции доменов на новую инфраструктуру
   description: Стратегия поэтапного перехода 14 доменов с legacy-платформ (Blogger) на Hugo/Astro/Next.js + GitHub Pages/Vercel; включает Greenfield-проекты
-  version: 1.16-н
+  version: 1.17-н
   status: active
   approved_date: '2026-07-26'
-  last_revision: '2026-11-09'
+  last_revision: '2026-12-03'
   protocols: 2
-  content_hash: 4071c550b108e807b8d9f305b0de72d2c85b8be99928c0cf981ff7743e8b75cc
+  content_hash: 4df6cb9797ef847f5a2cdd5d9240ff61a1757092800dce0ccfccec3f40bf0e3b
   related_title: План миграции 14 доменов на новую инфраструктуру
 - id: lic
   file: manifests/ЛИЦ.md
   short_title: ЛИЦ
   title: Лицензирование и интеллектуальная собственность
   description: 'Лицензирование и интеллектуальная собственность (AGPLv3 + CC BY-NC 4.0; Исключение: CC BY 4.0 / MIT для науки)'
-  version: 1.9-н
+  version: 1.10-н
   status: active
   approved_date: '2026-08-10'
-  last_revision: '2026-11-09'
+  last_revision: '2026-11-30'
   protocols: 2
-  content_hash: fa289841531a953259c35aa91b5592dbf128e424b200a2d84b2268581f43317f
+  content_hash: 8895e367309f9331419739b8d07364016359b58d1b70d3a2722aa0c2d117e2c9
   related_title: Лицензионный Пакет
 - id: agents
   file: manifests/AGENTS.md
   short_title: AGENTS
   title: Инструкции для ИИ-агентов
   description: Единые стандарты поведения ИИ-агентов экосистемы blago-nko
-  version: 1.10-н
+  version: 1.11-н
   status: active
   approved_date: '2026-08-06'
-  last_revision: '2026-11-09'
+  last_revision: '2026-11-30'
   protocols: 2
-  content_hash: b1fde3bcf63574fa56f065eb027d822fc3b114d0662858182a0da52f5a99ac9b
+  content_hash: bf659de9a31c2677256b312c927f019292827459858cdf9a0c28a2471bf76b66
 - id: vacuum_condensate
   file: manifests/ВАКУУМНЫЙ_КОНДЕНСАТ.md
   short_title: ВАКУУМНЫЙ_КОНДЕНСАТ

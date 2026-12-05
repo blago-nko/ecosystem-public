@@ -74,9 +74,9 @@
 
 | ID | Задача | Подзадачи | Приор. | Ответств. | Статус | Комментарий |
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
-| **MEDIA-001** | Link-remediation gallery.obrazslov.ru | Найти и удалить/заменить ВСЕ ссылки на gallery.obrazslov.ru в манифестах, шаблонах, JSON-LD, hotlink-схемах | 🔴 | 🤖→👤 | ⬜ | DR-MEDIA M7 |
+| **MEDIA-001** | Link-remediation gallery.obrazslov.ru | Найти и удалить/заменить ВСЕ ссылки на gallery.obrazslov.ru в манифестах, шаблонах, JSON-LD, hotlink-схемах | 🔴 | 🤖→👤 | ✅ | DR-MEDIA M7; public manifest bodies remediated to local canonical in this PR; active gallery URLs removed from public manifests/domains-graph/registry/scripts; archive/legacy remnants deferred to REG-018 |
 | **MEDIA-002** | storage_policy.yaml: схема путей и метаданные | Добавить path scheme M5, metadata schema M6, width grid M4; сверить запрет новых загрузок в Blogger | 🔴 | 🤖→👤 | ⬜ | DR-MEDIA M3–M6 |
-| **MEDIA-003** | domains-graph.yaml: узел gallery | Перевести узел gallery в deprecated/remove, убрать из активных связей | 🟠 | 🤖→👤 | ⬜ | DR-MEDIA M1 |
+| **MEDIA-003** | domains-graph.yaml: узел gallery | Перевести узел gallery в deprecated/remove, убрать из активных связей | 🟠 | 🤖→👤 | ✅ | DR-MEDIA M1; public domains-graph.yaml replaced with local v3 (14 content domains, no gallery, no contour V); deprecated decision records remain in TASKS/ownership as allowed |
 | **MEDIA-004** | MIG-017 / media-pipeline протокол | Финализация форматов, сетки размеров и путей R2 в протоколе media-pipeline | 🟠 | 🤖→👤 | ⬜ | DR-MEDIA M4–M6 |
 | **MEDIA-005** | shared-assets: image_storage_routing.json | Маршрутизация: Blogger только preserve легаси (M2), новые — R2 (M3) | 🟠 | 🤖→👤 | ⬜ | DR-MEDIA M2, M3 |
 
@@ -155,7 +155,7 @@
 | **LIC-002** | Синхронизация лицензий по всем файлам | Привести к единой модели: `README.md`, метаданные+тело `ЛИЦ.md`, `AGENTS.md`, `LICENSE`, `LICENSE-CONTENT` | 🔴 | 🤖→👤 | ✅ | Файлы приведены к модели; синхронизация и проверка в CI |
 | **LIC-003** | Автопроверка лицензий | Контроль футера всех сайтов в `readme-license-check.yml` / `architecture-check.yml` | 🟠 | 🤖→👤 | ✅ | readme-license-check.yml активен на каждом PR |
 | **PROC-002** | Роль «Хранитель графа» | Описать роль ИИ-агента в `AGENTS.md` (Протокол 016.5) | 🟠 | 🤖→👤 | ✅ | Роль описана в AGENTS.md (Протокол 016.5) |
-| **INFRA-005** | Актуализация данных после сброса | Отразить реальное состояние репо/сайтов в `docs/manifests.yaml` | 🔴 | 🤖→👤 | ✅ | Данные синхронизированы sync-manifests; подтверждено VERIFY-002/003 |
+| **INFRA-005** | Актуализация данных после сброса | Отразить реальное состояние репо/сайтов в `manifests/registry/manifests.yaml` | 🔴 | 🤖→👤 | ✅ | Данные синхронизированы sync-manifests; подтверждено VERIFY-002/003 |
 | **SEC-001** | Аудит Secrets после сброса | Проверить уцелевшие секреты, скомпрометированные — ротировать | 🔴 | 👤 | ⬜ | Требует доступа Основателя |
 | **ORG-001** | Верификация `can-secure-dev` | Проверить, что org пуста; подготовить к Этапу 2 САН | 🟡 | 👤 | ❌ | Отменено (DR-SAN S1): отдельная org не создаётся; контур B — логический в монорепе |
 | **PROC-001** | Автовалидация `TASKS.md` | В `manifest-consistency-check.yml`: у активных задач есть статус, у закрытых — результат | 🟠 | 🤖→👤 | ✅ | check_tasks_registry.py + шаг в manifest-consistency-check.yml |
@@ -175,7 +175,7 @@
 | **INFRA-011** | Публикация в GitHub Packages | `npm.pkg.github.com`, SemVer, только через CI | 🟡 | 🤖→👤 | ⬜ | Протокол 014 САМ |
 | **INFRA-012** | Reusable workflows | `architecture-check`, `protocol-check`, `sync-manifests`, `publish-assets`, `ai-rules-sync` | 🟠 | 🤖→👤 | ⬜ | Унифицировать `protocol-check`↔`pr-prefix-check` |
 | **INFRA-013** | Blago Ecosystem Bot | GitHub App для кросс-орг проверок | 🟡 | 🤖→👤 | ⬜ | САМ 3.3.3 |
-| **INFRA-003** | Актуализация фактов в манифестах | Пантеон: 350 стр (не 16 505); статусы сайтов | 🔴 | 🤖→👤 | ⬜ | Манифесты должны отражать реальность |
+| **INFRA-003** | Актуализация фактов в манифестах | Пантеон: 350 стр (не 16 505); статусы сайтов | 🔴 | 🤖→👤 | 🔄 | public manifest bodies and registry reconciled to local canonical; STATUS regenerated; remaining Пантеон page-count/status facts and operational 13-сайт residuals pending |
 | **DOC-001** | Указатели на `TASKS.md` в манифестах | В блоках со списками артефактов вставить ссылку на «Реестр артефактов» | 🔴 | 🤖→👤 | ⬜ | Новый подход к состоянию артефактов |
 | **INFRA-004** | Наполнение «Реестра артефактов» | Ревизия и заполнение таблицы ниже | 🔴 | 🤖→👤 | ⬜ | Источник правды по артефактам |
 | **INFRA-015** | Аудит и очистка устаревших удалённых веток | 21 ветка удалена; оставлены main + активные авто-ветки | 🟠 | 🤖→ | ✅ | Закрыт PR (этот) |
@@ -397,7 +397,7 @@
 | `САН.md` | Манифест платформы САН |
 | `СУМКа.md` | Манифест системы управления медиа-контентом |
 | `ГРЕК-ПАНТЕОН.md` | Манифест базы знаний по античной мифологии |
-| `МИГРАЦИЯ.md` | План миграции 15 доменов |
+| `МИГРАЦИЯ.md` | План миграции 14 доменов |
 | `ЛИЦ.md` | Лицензионный пакет |
 | `AGENTS.md` | Инструкции для ИИ-агентов |
 | `ВАКУУМНЫЙ_КОНДЕНСАТ.md` | Манифест научного портала (Greenfield) |
@@ -548,7 +548,7 @@
 | **REG-015** | Починить `sync_manifests.py`: REGISTRY path + related links + draft icon | `scripts/registry/sync_manifests.py` | 🟠 | 🤖→👤 | ✅ | выполнено: source of truth `manifests/registry/manifests.yaml`; PR #1 (база/STATUS-risk, `7675bc4`/`58567ba`), PR #2 (related/draft, `e468b61`, SHA `0de26bea1ae1cb35bb8d9a8ac2ef53196dcae08850de3e96d60ffbddec434bca`), PR #3 (README align, `b688fa7`); INFRA-029 сохранён: sync не пишет `docs/STATUS.md`; `related_block` uses `relative_to(current_dir)`, honors `related_title`, draft `⚪` |
 | **REG-016** | Перенос 21 script/config `archive` -> `scripts/` | `scripts/` | 🟠 | 🤖→👤 | ⬜ | Только после ревью; см. `artifacts.yaml` script_mapping |
 | **REG-017** | Перенос 13 workflows `archive` -> `.github/workflows/` | `.github/workflows/` | 🟠 | 🤖→👤 | ⬜ | Обновить префиксы после REG-009; включить tests.yml, update-status.yml, pr-prefix-check.yml |
-| **REG-018** | Перенос 6 тестов `archive` -> `tests/` + обновление snapshot | `tests/` | 🟠 | 🤖→👤 | ⬜ | Пути `scripts/registry/update_status.py`; секция `Состояние N доменов` динамически (сейчас ждёт 14, станет 15) |
+| **REG-018** | Перенос 6 тестов `archive` -> `tests/` + обновление snapshot | `tests/` | 🟠 | 🤖→👤 | ⬜ | legacy tests/fixtures migration; gallery deprecated records preserved in TASKS/ownership; active gallery test remnants deferred until legacy archive migration; STATUS section expects 14 content domains |
 | **REG-019** | Решить судьбу пустых `LICENSE-CODE` / `LICENSE-TEXT` | корень | 🟡 | 👤 | ⬜ | Указать на `LICENSE` / `LICENSE-CONTENT` или удалить; не дублировать тексты лицензий |
 | **REG-020** | Применить `domain_rename_map.yaml` через `rename_domains.py` | `manifests/registry/domain_rename_map.yaml` | 🟡 | 🤖→👤 | ⬜ | НЕ вручную (`do_not_apply_manually: true`); после создания скрипта и проверки DNS/301 |
 
