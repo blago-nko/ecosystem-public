@@ -72,12 +72,12 @@ manifests:
   short_title: AGENTS
   title: Инструкции для ИИ-агентов
   description: Единые стандарты поведения ИИ-агентов экосистемы blago-nko
-  version: 1.11-н
+  version: 1.12-н
   status: active
   approved_date: '2026-08-06'
-  last_revision: '2026-11-30'
+  last_revision: '2026-12-07'
   protocols: 2
-  content_hash: bf659de9a31c2677256b312c927f019292827459858cdf9a0c28a2471bf76b66
+  content_hash: f6c59ada9bdb5e00de02d9365edf549fba0efefb3271b5a90d2cfb55abd65254
 - id: vacuum_condensate
   file: manifests/ВАКУУМНЫЙ_КОНДЕНСАТ.md
   short_title: ВАКУУМНЫЙ_КОНДЕНСАТ
