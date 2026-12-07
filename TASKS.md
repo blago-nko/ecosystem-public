@@ -175,7 +175,8 @@
 | **INFRA-011** | Публикация в GitHub Packages | `npm.pkg.github.com`, SemVer, только через CI | 🟡 | 🤖→👤 | ⬜ | Протокол 014 САМ |
 | **INFRA-012** | Reusable workflows | `architecture-check`, `protocol-check`, `sync-manifests`, `publish-assets`, `ai-rules-sync` | 🟠 | 🤖→👤 | ⬜ | Унифицировать `protocol-check`↔`pr-prefix-check` |
 | **INFRA-013** | Blago Ecosystem Bot | GitHub App для кросс-орг проверок | 🟡 | 🤖→👤 | ⬜ | САМ 3.3.3 |
-| **INFRA-003** | Актуализация фактов в манифестах | Пантеон: 350 стр (не 16 505); статусы сайтов | 🔴 | 🤖→👤 | 🔄 | public manifest bodies and registry reconciled to local canonical; STATUS regenerated; remaining Пантеон page-count/status facts and operational 13-сайт residuals pending |
+| **INFRA-003** | Актуализация фактов в манифестах | Пантеон: 350 стр (не 16 505); статусы сайтов | 🔴 | 🤖→👤 | ✅ | public reconciliation complete (REG-015/MEDIA-001: local PR#6 / public PR#7); INFRA-124 AGENTS sync rules propagated (validation PR#7 / public PR#8); cross-contour XD verified SAME; remaining Пантеон page-count/status facts and operational 13-сайт residuals transferred to GP-001 |
+| **GP-001** | ГРЕК-ПАНТЕОН: актуализация page-count и статусов | Пантеон: ~350 стр (не 16 505); статусы сайтов; Link Preservation до Asset Consolidation | 🟡 | 🤖→👤 | ⬜ | Оперативный residual INFRA-003; отдельный протокол; 1 PR = 1 ветка |
 | **DOC-001** | Указатели на `TASKS.md` в манифестах | В блоках со списками артефактов вставить ссылку на «Реестр артефактов» | 🔴 | 🤖→👤 | ⬜ | Новый подход к состоянию артефактов |
 | **INFRA-004** | Наполнение «Реестра артефактов» | Ревизия и заполнение таблицы ниже | 🔴 | 🤖→👤 | ⬜ | Источник правды по артефактам |
 | **INFRA-015** | Аудит и очистка устаревших удалённых веток | 21 ветка удалена; оставлены main + активные авто-ветки | 🟠 | 🤖→ | ✅ | Закрыт PR (этот) |
