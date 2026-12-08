@@ -7,13 +7,19 @@ permissions:
   contents: read
   actions: write
 
+concurrency:
+  group: update-status-validate-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   validate:
     name: Run update_status.py and migrated tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -72,11 +78,14 @@ jobs:
           pytest tests/test_update_status.py tests/snapshots/test_status_structure.py -v
 
       - name: Show generated diff
+        if: always() && steps.checkout.outcome == 'success'
         run: |
           git diff -- docs/STATUS.md || true
 
       - name: Upload generated STATUS artifact
+        if: always() && steps.checkout.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: docs-STATUS-generated
           path: docs/STATUS.md
+          retention-days: 7
