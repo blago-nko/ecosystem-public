@@ -1,0 +1,52 @@
+name: Architecture Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  architecture-validation:
+    name: Validate Architecture Compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Check required normative manifests
+        if: always() && steps.checkout.outcome == 'success'
+        run: |
+          set -euo pipefail
+          echo "🔍 Проверка наличия обязательных нормативных манифестов..."
+
+          files=(
+            "manifests/САМ.md"
+            "manifests/ЛИЦ.md"
+            "manifests/AGENTS.md"
+            "manifests/МИГРАЦИЯ.md"
+            "manifests/СУМКа.md"
+            "manifests/САН.md"
+            "manifests/ГРЕК-ПАНТЕОН.md"
+            "manifests/ВАКУУМНЫЙ_КОНДЕНСАТ.md"
+          )
+
+          missing=0
+          for file in "${files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "❌ Отсутствует $file"
+              missing=1
+            fi
+          done
+
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "✅ Все 8 обязательных манифестов на месте."
