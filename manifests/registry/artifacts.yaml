@@ -90,7 +90,7 @@ workflow_mapping:
   - {legacy_path: archive/legacy-github/manifests-github/workflows/sync-manifests.yml, target: .github/workflows/sync-manifests.yml, category: registry, status: to_migrate, stage_gate: always, matrix: false, dispatch: true, note: "запускает sync_manifests.py; заполнять content_hash"}
   - {legacy_path: archive/legacy-github/manifests-github/workflows/sync-readme-sections.yml, target: .github/workflows/sync-readme-sections.yml, category: registry, status: to_migrate, stage_gate: always, matrix: false, dispatch: true}
   - {legacy_path: archive/legacy-github/manifests-github/workflows/tests.yml, target: .github/workflows/tests.yml, category: registry, status: to_migrate, stage_gate: always, matrix: true, matrix_axes: {os: [ubuntu-latest], python: ["3.11","3.12"]}, multi_container: true, multi_container_applies_to: stage_0_pii_gateway, dispatch: true, note: "KB matrix + multi-container (docker-compose) для stage 0 PII gateway web+DB; запускает archive/legacy-tests/"}
-  - {legacy_path: archive/legacy-github/manifests-github/workflows/update-status.yml, target: .github/workflows/update-status.yml, category: registry, status: to_migrate, stage_gate: always, matrix: false, dispatch: true, note: "после починки генератора STATUS.md = 8 манифестов / 2.15-н"}
+  - {legacy_path: archive/legacy-github/manifests-github/workflows/update-status.yml, target: .github/workflows/update-status.yml, category: registry, status: migrated, stage_gate: always, matrix: false, dispatch: true, note: "после починки генератора STATUS.md = 8 манифестов / 2.15-н"}
 
 secrets_policy:
   store: github_actions_secret_store
