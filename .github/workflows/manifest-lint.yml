@@ -1,0 +1,69 @@
+name: Manifest Linter (Чистота текста)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manifest-lint-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lint-manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Проверка на загрязнение текста (Протоколы и Версии)
+        if: always() && steps.checkout.outcome == 'success'
+        run: |
+          set -euo pipefail
+          echo "🔍 Проверка манифестов на наличие протоколов и версий в основном тексте..."
+          ERROR=0
+
+          files=(
+            "manifests/ЛИЦ.md"
+            "manifests/САМ.md"
+            "manifests/САН.md"
+            "manifests/СУМКа.md"
+            "manifests/МИГРАЦИЯ.md"
+            "manifests/ГРЕК-ПАНТЕОН.md"
+          )
+
+          for file in "${files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "❌ Отсутствует $file"
+              ERROR=1
+              continue
+            fi
+
+            # Проверяем текст ПОСЛЕ 15-й строки (пропускаем шапку METADATA)
+            PROTOCOLS=$(tail -n +15 "$file" | grep -E -o '[A-Z]+-[A-Z]+-[0-9]+' || true)
+            VERSIONS=$(tail -n +15 "$file" | grep -E -o '(версии|v)[[:space:]]*[0-9]+\.[0-9]+-н' || true)
+
+            if [ -n "$PROTOCOLS" ]; then
+              echo "❌ ОШИБКА в $file: Найдены протоколы в тексте (должны быть только в CHANGELOG.md):"
+              echo "$PROTOCOLS"
+              ERROR=1
+            fi
+
+            if [ -n "$VERSIONS" ]; then
+              echo "❌ ОШИБКА в $file: Найдены версии в тексте (должны быть только в шапке):"
+              echo "$VERSIONS"
+              ERROR=1
+            fi
+          done
+
+          if [ "$ERROR" -eq 1 ]; then
+            echo ""
+            echo "🚫 ПРАВИЛО НАРУШЕНО: Манифесты должны описывать только текущее состояние."
+            echo "👉 Перенесите историю изменений в CHANGELOG.md и удалите протоколы/версии из текста."
+            exit 1
+          else
+            echo "✅ Манифесты кристально чисты!"
+          fi
