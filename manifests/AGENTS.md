@@ -7,7 +7,7 @@
 | Манифест | AGENTS |
 | Название | Инструкции для ИИ-агентов |
 | Описание | Единые стандарты поведения ИИ-агентов экосистемы blago-nko |
-| Версия | 1.13-н |
+| Версия | 1.14-н |
 | Статус | 🟢 Активен |
 | Дата утверждения | 2026-08-06 |
 | Дата последней редакции | 2026-12-11 |
@@ -800,6 +800,21 @@ Propagate в public выполняется тем же протоколом, ч�
 7. **Reliability over speed.** Приоритет надёжности перед скоростью. Ни один propagate-PR не мержится без зелёного cross-contour verification. Дрейф не накапливается: 1 PR в validation => максимум 1 propagate-PR в public до следующего изменения canonical.
 
 Нарушение любого пункта блокирует закрытие протокола и требует corrective PR.
+
+### 10.8. Интерактивный Git Bash: anti-hang protocol
+
+При работе с git/gh в интерактивном терминале (MSYS2 / Git Bash / Windows Terminal) ИИ-агент обязан соблюдать следующие нормы, предотвращающие зависание shell в continuation-режиме `>`:
+
+1. **Один блок — одна задача.** Интерактивный блок не превышает 25–35 строк и решает ровно одну операцию: read-only, patch, commit, push, PR create, checks, merge, certificate.
+2. **Запрет вложенных heredoc.** Большие heredoc (Python, markdown, JSON) вставляются только на верхнем уровне, вне `if/then/else/fi`. Внутри conditional допустимы лишь короткие однострочные конструкции.
+3. **Мутация отделена от verification.** `merge` и `delete branch` разделяются, кроме случая зелёного pre-merge read-only, когда допускается `gh pr merge --squash --delete-branch` одной командой.
+4. **Timeout для сети.** Сетевые `git`/`gh` команды оборачиваются в `timeout`, если утилита доступна: `timeout 180 gh pr merge ...`.
+5. **Обязательные переменные окружения.** Перед сессией: `GIT_TERMINAL_PROMPT=0`, `GIT_PAGER=cat`, `GH_PAGER=cat`, `PAGER=cat`, `GH_PROMPT_DISABLED=1`, `PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8`.
+6. **Prompt `>` = остановка.** Если shell перешёл в continuation-режим, выполнение прекращается: `Ctrl+C`, новое окно, read-only диагностика. Дописывать блок запрещено.
+7. **Known-good fixtures.** Blob OID и SHA-256, верифицированные до merge, используются как fixtures. Совпадение OID после merge заменяет повторный content grep.
+8. **Autocrlf-артефакт не drift.** Рабочее дерево со старым содержимым против нового в индексе (результат `hash-object` + `update-index`) не является content drift. Recovery: `checkout -f` + `merge --ff-only`, не ручная правка.
+9. **git/grep вместо скриптов.** В интерактиве предпочтительны короткие `git rev-parse`, `git diff --name-only`, `grep -cF` вместо больших Python-скриптов, если blob OID уже подтверждён.
+10. **Corrective PR при нарушении.** Нарушение любого пункта в canonical contour требует corrective PR; в validation contour — исправление до propagate.
 
 <!-- MANIFEST:RELATED:BEGIN -->
 
