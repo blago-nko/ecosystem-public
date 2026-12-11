@@ -7,10 +7,10 @@
 | Манифест | AGENTS |
 | Название | Инструкции для ИИ-агентов |
 | Описание | Единые стандарты поведения ИИ-агентов экосистемы blago-nko |
-| Версия | 1.12-н |
+| Версия | 1.13-н |
 | Статус | 🟢 Активен |
 | Дата утверждения | 2026-08-06 |
-| Дата последней редакции | 2026-12-07 |
+| Дата последней редакции | 2026-12-11 |
 | Протоколы | 2 |
 
 <!-- MANIFEST:METADATA:END -->
@@ -779,6 +779,27 @@ Propagate в public выполняется тем же протоколом, ч�
 ### 10.6. Роль ИИ-агента в синхронизации
 
 ИИ-агент не вносит коммиты напрямую (п.5.3). Он готовит: (а) checkpoint-диагностику read-only; (б) целевые патчи propagate; (в) команды терминала по п.1.6; (г) тело PR. Человек (Основатель) выполняет валидацию и merge. Ни один propagate-PR не мержится без зелёного cross-contour verification; приоритет надёжности перед скоростью.
+
+### 10.7. Сертификация manual-dispatch workflow и verification hygiene
+
+После merge PR, затрагивающего КЛАСС A, B или C, ИИ-агент обязан выполнить сертификацию через manual-dispatch workflow и post-merge certificate. Сертификация строится на следующих нормах:
+
+1. **Derived-parent certificate.** Родитель squash-merge определяется из git-графа (`<squash>^`), а не из заранее заданного old-main. Проверяется, что ожидаемый base является предком нового HEAD.
+2. **Identifier validation.** Все идентификаторы (PR number, run ID, blob OID, SHA256) валидируются как `numeric | 40-hex SHA-1 | 64-hex SHA-256`. Сравнение склеенных строк вида `oid|sha` запрещено.
+3. **Independent aggregation.** Каждая проверка выполняется независимо; агрегация вердикта происходит один раз в конце. Использование `exit` в сертификационных блоках запрещено; сбои накапливаются в массив `FAILS`.
+4. **Already-merged mode.** Если `gh pr view` возвращает `state=MERGED`, повторный `gh pr merge` запрещён. Агент переходит в already-merged certificate mode: fetch только base branch, derive squash из `origin/<base>`, verify PR state и head OID, tree/content gates на новом base. Отсутствие head-ветки после delete-branch трактуется как ожидаемое, а не как content drift.
+5. **Cross-contour identity.**
+   - КЛАСС A (хэшированные манифесты) и КЛАСС B (governance/operational) требуют byte-identical blob и SHA256 между validation и public.
+   - КЛАСС C (`TASKS.md`, `docs/STATUS.md`) требуют соблюдения semantic invariants (progress, уникальность строк, наличие stable tokens); byte identity не обязателен.
+   - Машиночитаемый реестр `manifests/registry/artifacts.yaml` при mirror должен быть byte-identical.
+6. **Verification hygiene.**
+   - JSON обрабатывается field-wise, без substring matching.
+   - Remote refs проверяются через `git ls-remote --heads` или `git rev-parse --verify --quiet`; bare `rev-parse` на отсутствующем ref может вернуть ref-string и загрязнить гейты.
+   - Для already-merged PR значения `mergeable` и `mergeStateStatus=UNKNOWN` ожидаемы и не блокируют сертификацию.
+   - Транзиентный head OID PR не требуется в ledger rows после squash; его отсутствие проверяется informational.
+7. **Reliability over speed.** Приоритет надёжности перед скоростью. Ни один propagate-PR не мержится без зелёного cross-contour verification. Дрейф не накапливается: 1 PR в validation => максимум 1 propagate-PR в public до следующего изменения canonical.
+
+Нарушение любого пункта блокирует закрытие протокола и требует corrective PR.
 
 <!-- MANIFEST:RELATED:BEGIN -->
 
