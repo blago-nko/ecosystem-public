@@ -60,7 +60,7 @@ script_mapping:
   - {legacy_path: archive/legacy-scripts/manifests-scripts/sync_readme_licenses.py, target: scripts/registry/sync_readme_licenses.py, category: registry, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/sync_readme_sections.py, target: scripts/registry/sync_readme_sections.py, category: registry, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/update_status.py, target: scripts/registry/update_status.py, category: registry, status: to_migrate, critical_fix: "ПОЧИНИТЬ: покрывать VAC (8-й); читать версии из manifests.yaml (САМ 2.15-н), не snapshot (STATUS.md 2.14-н/7 строк); см. documentation.yaml status_drift"}
-  - {legacy_path: archive/legacy-scripts/manifests-scripts/check_tasks_registry.py, target: scripts/registry/check_tasks_registry.py, category: registry, status: to_migrate}
+  - {legacy_path: archive/legacy-scripts/manifests-scripts/check_tasks_registry.py, target: scripts/registry/check_tasks_registry.py, category: registry, status: migrated}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/pdn_scanner.py, target: scripts/security/pdn_scanner.py, category: security, status: to_migrate, note: "связан с crypto_policy.yaml и identity_graph.public.yaml access_control"}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/image_sanitizer.py, target: scripts/media/image_sanitizer.py, category: media, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/sanitize_images.py, target: scripts/media/sanitize_images.py, category: media, status: to_migrate, note: "дублирует image_sanitizer.py; объединить на шаге переноса"}
