@@ -56,7 +56,7 @@ scripts_structure:
 
 script_mapping:
   - {legacy_path: archive/legacy-scripts/manifests-scripts/apply_arch_patches.py, target: scripts/registry/apply_arch_patches.py, category: registry, status: to_migrate, note: "связан с workflow apply-architecture-patches.yml"}
-  - {legacy_path: archive/legacy-scripts/manifests-scripts/sync_manifests.py, target: scripts/registry/sync_manifests.py, category: registry, status: to_migrate, note: "должен заполнять content_hash (сейчас пустой у sam/migraciya/lic/agents/vacuum_condensate)"}
+  - {legacy_path: archive/legacy-scripts/manifests-scripts/sync_manifests.py, target: scripts/registry/sync_manifests.py, category: registry, status: migrated, note: "content_hash заполнен в manifests.yaml; archive восстановлен; script опубликован"}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/sync_readme_licenses.py, target: scripts/registry/sync_readme_licenses.py, category: registry, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/sync_readme_sections.py, target: scripts/registry/sync_readme_sections.py, category: registry, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/update_status.py, target: scripts/registry/update_status.py, category: registry, status: to_migrate, critical_fix: "ПОЧИНИТЬ: покрывать VAC (8-й); читать версии из manifests.yaml (САМ 2.15-н), не snapshot (STATUS.md 2.14-н/7 строк); см. documentation.yaml status_drift"}
