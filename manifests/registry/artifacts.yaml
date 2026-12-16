@@ -67,7 +67,7 @@ script_mapping:
   - {legacy_path: archive/legacy-scripts/manifests-scripts/image_storage_adapter.py, target: scripts/media/image_storage_adapter.py, category: media, status: to_migrate, note: "связан с storage_policy.yaml (Blogger legacy vs R2)"}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/media_downloader.py, target: scripts/media/media_downloader.py, category: media, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/r2_uploader.py, target: scripts/media/r2_uploader.py, category: media, status: to_migrate, note: "cdn.obrazslov.ru как публичный домен (storage_policy.yaml)"}
-  - {legacy_path: archive/legacy-scripts/manifests-scripts/check_docs_links.py, target: scripts/seo/check_docs_links.py, category: seo, status: to_migrate}
+  - {legacy_path: archive/legacy-scripts/manifests-scripts/check_docs_links.py, target: scripts/seo/check_docs_links.py, category: seo, status: migrated}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/blogger_export.py, target: scripts/migration/blogger_export.py, category: migration, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/blogger_page_parser.py, target: scripts/migration/blogger_page_parser.py, category: migration, status: to_migrate}
   - {legacy_path: archive/legacy-scripts/manifests-scripts/blogger_postid_rescue.py, target: scripts/migration/blogger_postid_rescue.py, category: migration, status: to_migrate}
