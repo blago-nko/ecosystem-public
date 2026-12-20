@@ -104,7 +104,7 @@ secrets_policy:
 
 test_mapping:
   - {legacy_path: archive/legacy-tests/tests/test_update_status.py, target: tests/registry/test_update_status.py, status: to_migrate, critical_fix: "проверять покрытие VAC (8) и версию 2.15-н"}
-  - {legacy_path: archive/legacy-tests/tests/test_check_docs_links.py, target: tests/seo/test_check_docs_links.py, status: to_migrate}
+  - {legacy_path: archive/legacy-tests/tests/test_check_docs_links.py, target: tests/seo/test_check_docs_links.py, status: migrated}
   - {legacy_path: archive/legacy-tests/tests/test_check_tasks_registry.py, target: tests/registry/test_check_tasks_registry.py, status: to_migrate}
   - {legacy_path: archive/legacy-tests/tests/snapshots/test_status_structure.py, target: tests/registry/snapshots/test_status_structure.py, status: to_migrate, note: "после починки генератора обновить snapshot"}
   - {legacy_path: archive/legacy-tests/tests/e2e/test_domains.py, target: tests/e2e/test_domains.py, status: to_migrate, note: "учитывать domain_rename_map.yaml (pending)"}
