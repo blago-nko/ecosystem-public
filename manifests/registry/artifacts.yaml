@@ -108,7 +108,7 @@ test_mapping:
   - {legacy_path: archive/legacy-tests/tests/test_check_tasks_registry.py, target: tests/registry/test_check_tasks_registry.py, status: to_migrate}
   - {legacy_path: archive/legacy-tests/tests/snapshots/test_status_structure.py, target: tests/registry/snapshots/test_status_structure.py, status: to_migrate, note: "после починки генератора обновить snapshot"}
   - {legacy_path: archive/legacy-tests/tests/e2e/test_domains.py, target: tests/e2e/test_domains.py, status: to_migrate, note: "учитывать domain_rename_map.yaml (pending)"}
-  - {legacy_path: archive/legacy-tests/test_out/blue_square.jpg, target: tests/fixtures/blue_square.jpg, status: to_migrate, note: "бинарный, .gitattributes binary"}
+  - {legacy_path: archive/legacy-tests/test_out/blue_square.jpg, target: tests/fixtures/blue_square.jpg, status: migrated, note: "бинарный, .gitattributes binary"}
 
 root_config_mapping:
   - {legacy_path: archive/legacy-docs/manifests-root/.markdownlint-cli2.jsonc, target: .markdownlint-cli2.jsonc, status: to_migrate}
