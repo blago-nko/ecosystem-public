@@ -107,7 +107,7 @@ test_mapping:
   - {legacy_path: archive/legacy-tests/tests/test_check_docs_links.py, target: tests/seo/test_check_docs_links.py, status: migrated}
   - {legacy_path: archive/legacy-tests/tests/test_check_tasks_registry.py, target: tests/registry/test_check_tasks_registry.py, status: migrated}
   - {legacy_path: archive/legacy-tests/tests/snapshots/test_status_structure.py, target: tests/snapshots/test_status_structure.py, status: migrated, note: "snapshot обновлён под генератор REG-014; target выровнен с фактом и workflow REG-017.2"}
-  - {legacy_path: archive/legacy-tests/tests/e2e/test_domains.py, target: tests/e2e/test_domains.py, status: migrated, note: "remediation REG-018 (31.12): gallery excluded (DR-MEDIA M7), vacuum-condensate added (skip UNDEPLOYED); validation PR #32, public PR (этот)."}
+  - {legacy_path: archive/legacy-tests/tests/e2e/test_domains.py, target: tests/e2e/test_domains.py, status: migrated, note: "remediation REG-018 (30.12): gallery excluded (DR-MEDIA M7), vacuum-condensate added (skip UNDEPLOYED); validation run 52733030675, public run 52773388432 (success)."}
   - {legacy_path: archive/legacy-tests/test_out/blue_square.jpg, target: tests/fixtures/blue_square.jpg, status: migrated, note: "бинарный, .gitattributes binary"}
 
 root_config_mapping:
