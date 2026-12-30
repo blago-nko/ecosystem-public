@@ -107,7 +107,7 @@ test_mapping:
   - {legacy_path: archive/legacy-tests/tests/test_check_docs_links.py, target: tests/seo/test_check_docs_links.py, status: migrated}
   - {legacy_path: archive/legacy-tests/tests/test_check_tasks_registry.py, target: tests/registry/test_check_tasks_registry.py, status: migrated}
   - {legacy_path: archive/legacy-tests/tests/snapshots/test_status_structure.py, target: tests/snapshots/test_status_structure.py, status: migrated, note: "snapshot обновлён под генератор REG-014; target выровнен с фактом и workflow REG-017.2"}
-  - {legacy_path: archive/legacy-tests/tests/e2e/test_domains.py, target: tests/e2e/test_domains.py, status: to_migrate, note: "учитывать domain_rename_map.yaml (pending)"}
+  - {legacy_path: archive/legacy-tests/tests/e2e/test_domains.py, target: tests/e2e/test_domains.py, status: migrated, note: "remediation REG-018 (31.12): gallery excluded (DR-MEDIA M7), vacuum-condensate added (skip UNDEPLOYED); validation PR #32, public PR (этот)."}
   - {legacy_path: archive/legacy-tests/test_out/blue_square.jpg, target: tests/fixtures/blue_square.jpg, status: migrated, note: "бинарный, .gitattributes binary"}
 
 root_config_mapping:
@@ -121,6 +121,7 @@ created_artifacts:
   - {path: .gitattributes, status: active, purpose: "нормализация LF; binary excluded"}
   - {path: manifests/registry/domain_rename_map.yaml, status: pending, purpose: "интент science->vacuum-condensate, r2->cdn", apply_via: scripts/migration/rename_domains.py}
   - {path: restricted://audits/2026-11-san-manifest-audit/transfer-drift-notes.md, status: active, purpose: "drift-находки, PII, consent-контур, KB-факты (вкл. точный расчёт 10 лет)"}
+  - {path: .github/workflows/e2e-domains.yml, status: active, purpose: "E2E domain availability (Playwright, 14 domains, workflow_dispatch)", applies_to: REG-018}
 
 migration_rules:
   - "Физический перенос скриптов/workflows/тестов — отдельный шаг после фиксации интента."
