@@ -55,6 +55,19 @@ organizations:
     hosting_constraint: "Vercel compute only, NO PII storage"
 
 persons:
+
+  ai_san_grek:
+    canonical_id: person:ai-san-grek
+    type: planned
+    purpose: "AI-generation for SAN and GREK-PANTEON manifests (D15)"
+    status: planned
+    allowed_repos:
+      - ecosystem-validation
+    forbidden_paths:
+      - private/pii/
+      - secrets/
+      - audits/internal/
+    publish_policy: validation_only
   bobrov_av:
     canonical_id: person:bobrov-av
     public_roles:
