@@ -357,7 +357,7 @@ def write_file(repo, path, content, message, branch="main"):
 [LIC-FIX-006] настройка Dual Licensing (MIT + CC BY 4.0)
 [INFRA-CHORE-007] синхронизация README.md
 [SUMKA-CHORE-008] markdown cleanup
-[VAC-FEAT-009] регистрация научного домена science.obrazslov.ru
+[VAC-FEAT-009] регистрация научного домена vacuum-condensate.obrazslov.ru (ранее science.obrazslov.ru)
 ```
 
 #### 5.5.3. Авто-PR со статусом «not mergeable»: паттерн пересоздания
@@ -711,7 +711,7 @@ print(f"Сгенерировано {len(redirect_map)} редиректов")
 
 ## 9. 🎓 Специфика домена ВАКУУМНЫЙ_КОНДЕНСАТ (Наука)
 
-При работе с репозиторием `blago-nko/vacuum-condensate-hypothesis` и доменом `science.obrazslov.ru` действуют дополнительные правила, отличающиеся от общих стандартов экосистемы.
+При работе с репозиторием `blago-nko/vacuum-condensate-hypothesis` и доменом `vacuum-condensate.obrazslov.ru` действуют дополнительные правила, отличающиеся от общих стандартов экосистемы.
 
 ### 9.1 Формулы и LaTeX
 

@@ -1,3 +1,9 @@
+# --- targets (D16): активно = только status active; draft не активен ---
+targets:
+  manifests_active: 7
+  manifests_draft: 1
+  manifests_total: 8
+
 manifests:
 - id: sam
   file: manifests/САМ.md
@@ -82,13 +88,13 @@ manifests:
   file: manifests/ВАКУУМНЫЙ_КОНДЕНСАТ.md
   short_title: ВАКУУМНЫЙ_КОНДЕНСАТ
   title: Метафизико-научный портал (Гипотеза вакуумного конденсата Вселенной)
-  description: 'Научный проект «Гипотеза вакуумного конденсата Вселенной» (science.obrazslov.ru). Astro + Python calculations. Special licensing: CC BY 4.0 (text) / MIT (code).'
+  description: 'Научный проект «Гипотеза вакуумного конденсата Вселенной» (vacuum-condensate.obrazslov.ru). Astro + Python calculations. Special licensing: CC BY 4.0 (text) / MIT (code).'
   version: 0.1.0-draft
   status: draft
   approved_date: '2026-11-08'
   last_revision: '2026-11-09'
   protocols: 1
   prefix: VAC-
-  domain: science.obrazslov.ru
-  cluster: B
+  domain: vacuum-condensate.obrazslov.ru
+  cluster: A
   content_hash: 9b2e1395a75c6f897f3a2455417d026af0924d218aaf50e89f157a53d39202f4

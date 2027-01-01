@@ -50,10 +50,10 @@
 | 10 | ideologia.obrazslov.ru | rss-site | A | Hugo | GitHub Pages | 🟢 |
 | 11 | nasa-istoria.blagorussia.ru | rss-site | A | Hugo | GitHub Pages | 🟢 |
 | 12 | grekpanteon.obrazslov.ru | knowledge-base | A | Astro | GitHub Pages | 🟢 |
-| 13 | science.obrazslov.ru | research-portal | A | Astro | GitHub Pages | 🟢 |
+| 13 | vacuum-condensate.obrazslov.ru | research-portal | A | Astro | GitHub Pages | ⚪ |
 | 14 | can.blagorussia.ru | pdn-platform | B | Next.js | Vercel | 🟢 |
 
-> Known drift: `science.obrazslov.ru` и `r2.blagorussia.ru` соответствуют pending-интенту `manifests/registry/domain_rename_map.yaml`. Применение — только через `rename_domains.py` (REG-020), не вручную (`do_not_apply_manually: true`).
+> Статусы (D12): активных — 13, черновиков — 1; инфраструктурных — 1 (вне контентного счёта).
 
 ---
 
@@ -91,7 +91,9 @@
 
 | Метрика | Значение | Цель |
 |:--------|:--------:|:----:|
-| Доменов в экосистеме (контентных) | 14 | 14 |
+| Доменов активных (D12) | 13 | 14 |
+| Доменов контентных всего | 14 | 14 |
+| Доменов черновиков | 1 | 0 |
 | Манифестов всего | 8 | 8 |
 | Манифестов активно | 7 | 7 |
 | Манифестов черновиков | 1 | 1 |
@@ -106,8 +108,8 @@
 |:-:|:-----|:-----------:|:-------:|:----------|
 | 1 | Таксономия domains-graph пуста (INFRA-020) | Высокая | Средняя | Задача в реестре |
 | 2 | sync_manifests.py relocated and repaired in scripts/registry; local machine hash repair completed (REG-015); STATUS not written (INFRA-029); activation deferred until workflow migration (REG-016/017) and public body/registry reconciliation | Низкая | Средняя | REG-015/016/017 |
-| 3 | domain_rename_map.yaml pending; science.obrazslov.ru / r2.blagorussia.ru как known drift | Средняя | Средняя | REG-020 |
+| 3 | VAC не развёрнут (draft): цель 14 активных доменов достигается после деплоя vacuum-condensate.obrazslov.ru | Средняя | Средняя | VAC-деплой |
 | 4 | Пустые tracked LICENSE-CODE / LICENSE-TEXT | Низкая | Низкая | REG-019 |
 | 5 | Runtime-валидация update_status.py отложена до CI (Python локально недоступен) | Высокая | Средняя | REG-017 после push |
 
-**Последнее обновление**: 23.12.2026
+**Последнее обновление**: 01.01.2027

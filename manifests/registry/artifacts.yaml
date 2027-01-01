@@ -122,6 +122,8 @@ created_artifacts:
   - {path: manifests/registry/domain_rename_map.yaml, status: pending, purpose: "интент science->vacuum-condensate, r2->cdn", apply_via: scripts/migration/rename_domains.py}
   - {path: restricted://audits/2026-11-san-manifest-audit/transfer-drift-notes.md, status: active, purpose: "drift-находки, PII, consent-контур, KB-факты (вкл. точный расчёт 10 лет)"}
   - {path: .github/workflows/e2e-domains.yml, status: active, purpose: "E2E domain availability (Playwright, 14 domains, workflow_dispatch)", applies_to: REG-018}
+  - {path: scripts/migration/rename_domains.py, status: active, purpose: "REG-020 executor for domain_rename_map (dry-run/patch/apply)", applies_to: REG-020}
+  - {path: .github/workflows/rename-domains.yml, status: active, purpose: "REG-020 dispatch: executor tests + dry-run/patch artifact", applies_to: REG-020}
 
 migration_rules:
   - "Физический перенос скриптов/workflows/тестов — отдельный шаг после фиксации интента."

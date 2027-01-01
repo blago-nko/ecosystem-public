@@ -2,7 +2,8 @@
 # Применяется скриптом scripts/migration/rename_domains.py на шаге изменения манифестов.
 # Перенесённые оригиналы domains-graph.yaml и manifests.yaml до применения содержат старые имена как known drift.
 version: 1
-status: pending
+status: applied
+applied_date: '2027-01-01'
 apply_via: scripts/migration/rename_domains.py
 do_not_apply_manually: true
 
@@ -16,7 +17,9 @@ renames:
       - manifests/САМ.md
       - manifests/МИГРАЦИЯ.md
       - manifests/ВАКУУМНЫЙ_КОНДЕНСАТ.md
-      - docs/STATUS.md
+      - manifests/ЛИЦ.md
+      - manifests/AGENTS.md
+      - docs/STATUS.md  # INFRA-029: executor skips; regenerate via update_status.py
       - archive/legacy-docs/manifests-root/README.md
     field_updates:
       - file: manifests/registry/domains-graph.yaml
@@ -39,7 +42,7 @@ renames:
       - manifests/registry/domains-graph.yaml
       - manifests/САМ.md
       - manifests/МИГРАЦИЯ.md
-      - docs/STATUS.md
+      - docs/STATUS.md  # INFRA-029: executor skips; regenerate via update_status.py
       - archive/legacy-docs/manifests-root/README.md
     field_updates:
       - file: manifests/registry/domains-graph.yaml
