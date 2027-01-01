@@ -143,7 +143,7 @@ domains:
     engine_current: astro
     engine_target: astro
     role: research-portal
-    status: active
+    status: draft
     formerly_known_as: science.obrazslov.ru
     rename_intent: domain_rename_map.yaml
     rights_profile: vac_special

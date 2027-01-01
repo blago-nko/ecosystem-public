@@ -8,8 +8,14 @@
 # =============================================================
 
 version: 3
-updated: "2026-12-01" # MEDIA-001 active-domain remediation
+updated: "2027-01-01" # REG-020 applied + per-domain status (D12, D19, D20)
 source: "САМ.md п.1.2, п.1.3 (Протокол 016), Приложение X; МИГРАЦИЯ.md разд. 5.1; ВАКУУМНЫЙ_КОНДЕНСАТ.md"
+
+# --- Статусы (D12): active | draft | archived | redirect; infra считается отдельно ---
+# --- targets: нормативные цели, не зеркало факта; факт считается по status ---
+targets:
+  content_domains_active: 14   # 13 active сейчас + VAC после запуска
+  content_domains_total: 14
 
 contours:
   A:
@@ -23,56 +29,67 @@ contours:
 domains:
   # A. Core Network: 11 тематических RSS-сайтов (Hugo + GitHub Pages, ветка main, Actions)
   - fqdn: blagorussia.ru
+    status: active
     role: rss-hub            # хаб архитектуры Hub and Spokes (МИГРАЦИЯ 5.1.1.2)
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: obrazslov.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: partnerstvo.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: novosti.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: ot-gorozan.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: obavlenia.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: interesnye-mesta.obrazslov.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: moisites.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: joga.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: ideologia.obrazslov.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
     hosting: GitHub Pages
   - fqdn: nasa-istoria.blagorussia.ru
+    status: active
     role: rss-site
     contour: A
     engine: Hugo
@@ -80,6 +97,7 @@ domains:
 
   # b. База знаний по античной мифологии (Этап 1: Hugo-дамп -> Этап 2: Astro)
   - fqdn: grekpanteon.obrazslov.ru
+    status: active
     role: knowledge-base
     contour: A
     engine: Astro
@@ -87,7 +105,8 @@ domains:
 
   # NEW: Метафизико-научный портал (Гипотеза вакуумного конденсата)
   # Размещается под крылом 'Образ слов' как расширение базы знаний смыслов
-  - fqdn: science.obrazslov.ru
+  - fqdn: vacuum-condensate.obrazslov.ru
+    status: draft
     id: vacuum_condensate         # ID для машинной идентификации
     name: "Вакуумный Конденсат"
     role: research-portal         # Специализированная роль: наука + философия
@@ -103,6 +122,7 @@ domains:
 
   # c. Платформа САН (изолированный контур B, 152-ФЗ)
   - fqdn: can.blagorussia.ru
+    status: active
     role: pdn-platform
     contour: B
     engine: Next.js
@@ -111,7 +131,8 @@ domains:
 
 # --- Технические поддомены (вне основных доменов) ---
 infra:
-  - fqdn: r2.blagorussia.ru
+  - fqdn: cdn.obrazslov.ru
+    status: active
     role: storage-cdn        # роль уточнить: INFRA-020
     note: технический поддомен, не входит в список контентных доменов
 
@@ -131,7 +152,7 @@ links:
       - ideologia.obrazslov.ru
       - nasa-istoria.blagorussia.ru
       - grekpanteon.obrazslov.ru   # Пантеон остается споксом
-      - science.obrazslov.ru       # <-- ДОБАВЛЕНО: Наука как часть образа слов
+      - vacuum-condensate.obrazslov.ru       # <-- ДОБАВЛЕНО: Наука как часть образа слов
   
   - type: shared-component   # Приложение Г6: баннер на всех сайтах экосистемы
     component: CookieConsent.js
