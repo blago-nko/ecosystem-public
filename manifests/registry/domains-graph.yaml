@@ -36,7 +36,7 @@ domains:
     hosting: GitHub Pages
   - fqdn: obrazslov.ru
     status: active
-    role: rss-site
+    role: knowledge-base
     contour: A
     engine: Hugo
     hosting: GitHub Pages
