@@ -42,10 +42,10 @@ domains:
   obrazslov.ru:
     owner: blago-nko
     contour: A
-    engine_current: hugo
+    engine_current: blogger
     engine_target: hugo
     role: knowledge-base
-    status: active
+    status: planned_migration
     overrides:
       - id: pagefind_glob_preserve
         rule: "не менять Pagefind glob '**/*.html' без перехода на pretty-URLs + 301"
