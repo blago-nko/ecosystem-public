@@ -39,7 +39,7 @@
 | # | Домен | Роль | Контур | Движок | Хостинг | Статус |
 |:-:|:------|:-----|:------:|:------:|:-------:|:------:|
 | 1 | blagorussia.ru | rss-hub | A | Hugo | GitHub Pages | 🟢 |
-| 2 | obrazslov.ru | rss-site | A | Hugo | GitHub Pages | 🟢 |
+| 2 | obrazslov.ru | knowledge-base | A | Hugo | GitHub Pages | 🟢 |
 | 3 | partnerstvo.blagorussia.ru | rss-site | A | Hugo | GitHub Pages | 🟢 |
 | 4 | novosti.blagorussia.ru | rss-site | A | Hugo | GitHub Pages | 🟢 |
 | 5 | ot-gorozan.blagorussia.ru | rss-site | A | Hugo | GitHub Pages | 🟢 |
@@ -112,4 +112,4 @@
 | 4 | Пустые tracked LICENSE-CODE / LICENSE-TEXT | Низкая | Низкая | REG-019 |
 | 5 | Runtime-валидация update_status.py отложена до CI (Python локально недоступен) | Высокая | Средняя | REG-017 после push |
 
-**Последнее обновление**: 01.01.2027
+**Последнее обновление**: 02.01.2027
